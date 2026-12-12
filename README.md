@@ -1,22 +1,22 @@
-#  Hand Gesture Volume Control
+# Hand Gesture Volume Control
 
 Control your **system volume** using **hand gestures** through your **webcam** — no keyboard or mouse required!
 This project uses **Python**, **MediaPipe**, **Flask**, and **PyAutoGUI** to recognize gestures in real time and trigger volume control actions.
 
 ---
 
-## 🎯 Features
+## Features
 
-* 🖐️ **Open Hand → Increases volume**
-* 👊 **Fist → Decreases volume**
-* 👍 **Thumb Up → Mutes/Unmutes**
-* 🔁 Live webcam feed directly in browser
-* 💻 Works on all laptops and Windows PCs (no driver issues)
-* ⚡ Real-time gesture recognition with smooth detection
+* **Open Hand → Increases volume**
+* **Fist → Decreases volume**
+* **Thumb Up → Mutes/Unmutes**
+* Live webcam feed directly in browser
+* Works on all laptops and Windows PCs (no driver issues)
+* Real-time gesture recognition with smooth detection
 
 ---
 
-## 🧰 Technologies Used
+## Technologies Used
 
 | Component     | Purpose                                        |
 | ------------- | ---------------------------------------------- |
@@ -28,41 +28,46 @@ This project uses **Python**, **MediaPipe**, **Flask**, and **PyAutoGUI** to rec
 
 ---
 
-## 📦 Installation & Setup
+## Installation & Setup
 
-### 1️⃣ Clone or Download the Repository
-
-```bash
-git clone https://github.com/Pranava-M/hand-gesture-volume-control.git
-cd hand-gesture-volume-control
-```
-
-### 2️⃣ Install Required Packages
-
-Run these commands in your terminal (preferably inside a virtual environment):
+### 1. Clone or Download the Repository
 
 ```bash
-pip install opencv-python mediapipe flask pyautogui
+git clone https://github.com/Pranava-M/Hand-Gesture-Volume-Control.git
+cd Hand-Gesture-Volume-Control
 ```
 
-### 3️⃣ Folder Structure
+### 2. Install Required Packages
+
+Requires **Python 3.9–3.12**. Inside a virtual environment, run:
+
+```bash
+pip install -r requirements.txt
+```
+
+MediaPipe is pinned to 0.10.21 because version 0.10.30 removed the `mp.solutions` API this project uses; a plain `pip install mediapipe` installs a version that crashes on start.
+
+### 3. Folder Structure
 
 ```
-hand_gesture_volume_control/
-├── gesture_app.py
-└── templates/
-    └── index.html
+Hand-Gesture-Volume-Control/
+├── requirements.txt
+└── hand_gesture/
+    ├── gesture_app.py
+    └── templates/
+        └── index.html
 ```
 
 > ⚠️ Make sure the `index.html` file is inside a folder named `templates` (Flask requires this).
 
 ---
 
-## ▶️ How to Run
+## ▶ How to Run
 
 1. Run the Python file:
 
    ```bash
+   cd hand_gesture
    python gesture_app.py
    ```
 
@@ -78,7 +83,7 @@ hand_gesture_volume_control/
 
 ---
 
-## 🧠 How It Works
+## How It Works
 
 1. **Camera Feed**
    The webcam captures live video frames using OpenCV.
@@ -107,32 +112,32 @@ hand_gesture_volume_control/
 
 ---
 
-## ✋ Best Hand Gestures
+## Best Hand Gestures
 
 | Gesture               | Action                              | Description                       |
 | --------------------- | ----------------------------------- | --------------------------------- |
-| 🖐️ **Open Hand**     | Volume Up                           | Raise all five fingers clearly    |
-| 👊 **Fist**           | Volume Down                         | Fold all fingers into a fist      |
-| 👍 **Thumb Up**       | Mute / Unmute                       | Raise only your thumb             |
-| ✌️ **Two Fingers**    | Detected as "2 Fingers" (no action) | Used just for testing recognition |
-| 🤚 **Other gestures** | Detected count only                 | No volume change triggered        |
+| **Open Hand**     | Volume Up                           | Raise all five fingers clearly    |
+| **Fist**           | Volume Down                         | Fold all fingers into a fist      |
+| **Thumb Up**       | Mute / Unmute                       | Raise only your thumb             |
+| **Two Fingers**    | Detected as "2 Fingers" (no action) | Used just for testing recognition |
+| **Other gestures** | Detected count only                 | No volume change triggered        |
 
 > 💡 Ensure your hand is **fully visible** and **well-lit** for accurate detection.
 
 ---
 
-## 🧪 Troubleshooting
+## Troubleshooting
 
 | Problem               | Possible Fix                                                          |
 | --------------------- | --------------------------------------------------------------------- |
-| ❌ “No Hand Detected”  | Move your hand closer or adjust lighting                              |
-| ❌ Camera not opening  | Close other apps using the webcam                                     |
-| ❌ Volume not changing | Run Python as administrator (required for key events on some systems) |
-| ❌ Laggy video         | Lower resolution or close background processes                        |
+| “No Hand Detected”  | Move your hand closer or adjust lighting                              |
+| Camera not opening  | Close other apps using the webcam                                     |
+| Volume not changing | Run Python as administrator (required for key events on some systems) |
+| Laggy video         | Lower resolution or close background processes                        |
 
 ---
 
-## 📸 Example Output
+## Example Output
 
 **Web Interface Preview:**
 
@@ -145,24 +150,16 @@ Detected Gesture: 🖐️ Open Hand (Volume Up)
 
 ---
 
-## 🧩 Future Enhancements
+## Future Enhancements
 
-* 🎵 Control media playback (play/pause/next)
-* 🧠 Add AI-based gesture training for custom actions
-* 💡 Show real-time on-screen volume bar
-* 📱 Add mobile compatibility for gesture streaming
-
----
-
-## 🪪 Author
-
-**👨‍💻 Pranav Machireddy**
-A simple yet futuristic project exploring computer vision and natural gesture interfaces.
+* Control media playback (play/pause/next)
+* Add AI-based gesture training for custom actions
+* Show real-time on-screen volume bar
+* Add mobile compatibility for gesture streaming
 
 ---
 
-## 🧾 License
+### Author
 
-This project is open-source under the **MIT License** – free to use, modify, and share.
-
----
+**Pranav Machireddy** — B.Tech Computer Science and Engineering, Amrita Vishwa Vidyapeetham  
+[Portfolio](https://pranav-machireddy.netlify.app) · [LinkedIn](https://www.linkedin.com/in/pranav-machireddy-554163311) · [GitHub](https://github.com/Pranava-M)
