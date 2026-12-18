@@ -104,6 +104,9 @@ Hand-Gesture-Volume-Control/
    * `volumedown` → Decrease volume
    * `volumemute` → Toggle mute/unmute
 
+   Holding an open hand or a fist repeats the key five times a second, so the volume changes at a steady,
+   controllable rate. A thumbs-up toggles mute once; lower your hand and raise it again to toggle back.
+
 5. **Web Display (Flask)**
    Flask hosts a simple webpage that:
 
@@ -131,9 +134,22 @@ Hand-Gesture-Volume-Control/
 | Problem               | Possible Fix                                                          |
 | --------------------- | --------------------------------------------------------------------- |
 | “No Hand Detected”  | Move your hand closer or adjust lighting                              |
-| Camera not opening  | Close other apps using the webcam                                     |
+| “Camera not available” | Close other apps using the webcam, then reload the page             |
 | Volume not changing | Run Python as administrator (required for key events on some systems) |
 | Laggy video         | Lower resolution or close background processes                        |
+
+---
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+The tests need no webcam and send no real key presses: they check how hand poses map to keys, that a held
+thumbs-up toggles mute only once, the volume repeat rate, and that a missing camera is reported. CI runs them on
+every pull request.
 
 ---
 
